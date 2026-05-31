@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Mi vida como estudiante </title>
+
+	<!-- FUENTE -->
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+	<style>
+		/* ================= VARIABLES ================= */
+		:root {
+			--bg: #020617;
+			--glass: rgba(255,255,255,.12);
+			--accent: #f4a261;
+			--accent2: #2ec4b6;
+			--text: #f9fafb;
+			--shadow: 0 25px 60px rgba(0,0,0,.45);
+		}
+
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box
+		}
+
+		html {
+			scroll-behavior: smooth
+		}
+
+		body {
+			font-family: 'Poppins',sans-serif;
+			background: radial-gradient(circle at top,#134e4a,#020617);
+			color: var(--text);
+		}
+
+		/* ================= NAV ================= */
+		header {
+			position: fixed;
+			top: 0;
+			width: 100%;
+			z-index: 1000;
+			background: rgba(0,0,0,.45);
+			backdrop-filter: blur(14px);
+		}
+
+		nav {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 14px 8%;
+		}
+
+			nav h1 {
+				font-weight: 800
+			}
+
+			nav a {
+				margin-left: 18px;
+				color: white;
+				position: relative;
+			}
+
+				nav a::after {
+					content: '';
+					position: absolute;
+					width: 0;
+					height: 2px;
+					left: 0;
+					bottom: -4px;
+					background: var(--accent);
+					transition: .3s;
+				}
+
+				nav a:hover::after {
+					width: 100%
+				}
+
+		/* ================= SECCIONES ================= */
+		section {
+			min-height: 100vh;
+			padding: 130px 8% 90px;
+		}
+
+		.reveal {
+			opacity: 0;
+			transform: translateY(40px);
+			transition: 1s
+		}
+
+			.reveal.active {
+				opacity: 1;
+				transform: translateY(0)
+			}
+
+		.section-title {
+			font-size: 3rem;
+			font-weight: 800;
+			color: var(--accent);
+			margin-bottom: 20px;
+		}
+
+		.section-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 50px;
+			align-items: center;
+		}
+
+			.section-grid img {
+				width: 100%;
+				border-radius: 24px;
+				box-shadow: var(--shadow);
+				transition: .6s;
+			}
+
+				.section-grid img:hover {
+					transform: scale(1.06)
+				}
+
+		@media(max-width:900px) {
+			.section-grid {
+				grid-template-columns: 1fr
+			}
+		}
+
+		/* ================= HERO ================= */
+		#inicio {
+			background: linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)), url("banner.jpeg") center/cover fixed;
+			display: flex;
+			align-items: center;
+		}
+
+		.hero h2 {
+			font-size: 4rem
+		}
+
+		.hero span {
+			color: var(--accent)
+		}
+
+		.hero p {
+			margin: 25px 0;
+			font-size: 1.2rem
+		}
+
+		.hero button {
+			padding: 16px 36px;
+			border-radius: 40px;
+			background: linear-gradient(135deg,var(--accent),var(--accent2));
+			border: none;
+			font-weight: 600;
+			cursor: pointer;
+			box-shadow: var(--shadow);
+		}
+
+			.hero button:hover {
+				transform: scale(1.1)
+			}
+
+		/* ================= CARDS ================= */
+		.cards {
+			display: grid;
+			grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+			gap: 35px;
+			margin-top: 40px;
+		}
+
+		.card {
+			background: var(--glass);
+			padding: 30px;
+			border-radius: 24px;
+			box-shadow: var(--shadow);
+			transition: .5s;
+		}
+
+			.card:hover {
+				transform: translateY(-15px) rotateX(6deg)
+			}
+
+			.card h3 {
+				color: var(--accent)
+			}
+
+		/* ================= GALERÍA ================= */
+		.gallery {
+			display: grid;
+			grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+			gap: 24px;
+			margin-top: 50px;
+		}
+
+			.gallery img {
+				width: 100%;
+				height: 240px;
+				object-fit: cover;
+				border-radius: 22px;
+				cursor: pointer;
+				transition: .4s;
+			}
+
+				.gallery img:hover {
+					transform: scale(1.15)
+				}
+
+		/* ================= LIGHTBOX ================= */
+		#lightbox {
+			position: fixed;
+			inset: 0;
+			background: rgba(0,0,0,.85);
+			display: none;
+			justify-content: center;
+			align-items: center;
+			z-index: 2000;
+		}
+
+			#lightbox img {
+				max-width: 90%;
+				max-height: 90%;
+				border-radius: 20px;
+			}
+	</style>
+</head>
+
+<body>
+
+	<header>
+		<nav>
+			<h1>Mi vida como estudiante</h1>
+			<div>
+				<a href="#inicio">Inicio</a>
+				<a href="#organizacion">Organizacion</a>
+				<a href="#consejos">Consejos</a>
+				<a href="#habitos">Habitos</a>
+				<a href="#motivacion">Motivacion</a>
+				<a href="#galeria">Galeria</a>
+			</div>
+		</nav>
+	</header>
+
+	<!-- HERO -->
+	<section id="inicio">
+		<div class="hero reveal">
+			<h2>¿Como ser un mejor <span> estudiante?</span></h2>
+			<p>Este sitio web ha sido diseñado como una herramienta de apoyo para acompañarte en tu día a día. Aquí encontrarás un espacio libre de presiones, enfocado en ayudarte a estructurar tus días, adoptar prácticas saludables y mantener encendida la chispa del aprendizaje.</p>
+			<button onclick="document.getElementById('organizacion').scrollIntoView()">Explorar</button>
+		</div>
+	</section>
+
+
+
+
+	<!-- ================= CARRUSEL DE IMÁGENES ================= -->
+	<div style="
+  margin-top:60px;
+  position:relative;
+  max-width:900px;
+  margin-left:auto;
+  margin-right:auto;
+  background:var(--glass);
+  border-radius:26px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+">
+
+		<!-- CONTENEDOR DE IMÁGENES -->
+		<div id="carouselTrack" style="
+    display:flex;
+    transition:transform .6s ease;
+    width:100%;
+  ">
+
+			<!-- 🔽 CAMBIA ESTA IMAGEN 🔽 -->
+			<img src="car1.jpeg"
+				 style="width:100%;flex-shrink:0;object-fit:cover;height:420px">
+
+			<!-- 🔽 CAMBIA ESTA IMAGEN 🔽 -->
+			<img src="car2.jpeg"
+				 style="width:100%;flex-shrink:0;object-fit:cover;height:420px">
+
+			<!-- 🔽 CAMBIA ESTA IMAGEN 🔽 -->
+			<img src="car3.jpeg"
+				 style="width:100%;flex-shrink:0;object-fit:cover;height:420px">
+
+			<!-- 🔽 CAMBIA ESTA IMAGEN 🔽 -->
+			<img src="car4.jpeg"
+				 style="width:100%;flex-shrink:0;object-fit:cover;height:420px">
+
+		</div>
+
+		<!-- BOTÓN IZQUIERDA -->
+		<button onclick="prevSlide()" style="
+    position:absolute;
+    top:50%;
+    left:15px;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,.6);
+    color:white;
+    border:none;
+    font-size:26px;
+    padding:10px 16px;
+    border-radius:50%;
+    cursor:pointer;
+  ">
+			‹
+		</button>
+
+		<!-- BOTÓN DERECHA -->
+		<button onclick="nextSlide()" style="
+    position:absolute;
+    top:50%;
+    right:15px;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,.6);
+    color:white;
+    border:none;
+    font-size:26px;
+    padding:10px 16px;
+    border-radius:50%;
+    cursor:pointer;
+  ">
+			›
+		</button>
+	</div>
+
+
+
+
+
+
+	<!-- Organizacion -->
+	<section id="organizacion">
+		<div class="section-grid reveal">
+			<div>
+				<h2 class="section-title">Organizacion</h2>
+				<p>
+					La organización es el mapa que te dice hacia dónde vas para que no camines a ciegas. Aquí tienes tres pilares prácticos que puedes aplicar desde hoy:</p>
+                    <p><strong>La regla de los 3 pendientes: </strong> Al iniciar tu parcial, anota en una lista todas tus tareas, pero selecciona únicamente tres como "prioridad absoluta". No pases a las demás hasta haber completado esas tres, que preferiblemente sean las mas "dificiles". Esto evita la parálisis por análisis.</p>
+                    <p><strong>Tablero de flujo visual: </strong> Divide tus pendientes en tres columnas visuales: Por Hacer, En Proceso y Terminado. Mover una tarea de una columna a otra le da a tu cerebro una sensación de avance real y mantiene tu mente despejada.</p>
+                    <p><strong>Planificación a la inversa: </strong> Cuando tengas un examen o proyecto importante, planifica tu calendario desde la fecha de entrega hacia atrás. Divide el proyecto en pequeñas entregas semanales para evitar acumular todo el trabajo la noche anterior.
+				</p>
+			</div>
+			<!-- 🔽 CAMBIA ESTA IMAGEN 🔽 -->
+			<img src="organizacion.jpeg" alt="Organizacion">
+		</div>
+	</section>
+
+	<!-- Consejos -->
+	<section id="consejos">
+		<h2 class="section-title reveal">Consejos</h2>
+		<p class="section-sub reveal">
+			Aqui algunos consejos para mejorar tu situacion academica:
+		</p>
+
+		<div style="
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:40px;
+    margin-top:50px;
+  " class="reveal">
+
+			<!-- TARJETA 1 -->
+			<div style="
+      background:var(--glass);
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:.4s;
+    "
+				 onmouseover="this.style.transform='translateY(-12px)'"
+				 onmouseout="this.style.transform='translateY(0)'">
+
+				<!-- 🔽 CAMBIA ESTA IMAGEN 🔽 -->
+				<img src="con1.jpeg"
+					 alt="Aprende a decir NO al corto plazo"
+					 style="width:100%;height:220px;object-fit:cover">
+
+				<div style="padding:24px">
+					<h3 style="color:var(--accent)">Aprende a decir NO al corto plazo</h3>
+					<p style="opacity:.9">
+						El mayor distractor actual es el teléfono celular. Cuando vayas a estudiar, colócalo en otra habitación o activa el modo "No molestar". Quitar la tentación de la vista reduce en un 80% las interrupciones inconscientes.
+					</p>
+				</div>
+			</div>
+
+			<!-- TARJETA 2 -->
+			<div style="
+      background:var(--glass);
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:.4s;
+    "
+				 onmouseover="this.style.transform='translateY(-12px)'"
+				 onmouseout="this.style.transform='translateY(0)'">
+
+				<!-- 🔽 CAMBIA ESTA IMAGEN 🔽 -->
+				<img src="con2.jpeg"
+					 alt="Toma apuntes activos"
+					 style="width:100%;height:220px;object-fit:cover">
+
+				<div style="padding:24px">
+					<h3 style="color:var(--accent)">Toma apuntes activos</h3>
+					<p style="opacity:.9">
+						No te limites a transcribir lo que la pizarra o el profesor dicen de forma literal. Escucha el concepto, procésalo en tu mente y escríbelo utilizando tus propias palabras, analogías cotidianas o diagramas flechados rápidos. El verdadero aprendizaje ocurre cuando traduces la información.
+					</p>
+				</div>
+			</div>
+
+			<!-- TARJETA 3 -->
+			<div style="
+      background:var(--glass);
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:.4s;
+    "
+				 onmouseover="this.style.transform='translateY(-12px)'"
+				 onmouseout="this.style.transform='translateY(0)'">
+
+				<!-- 🔽 CAMBIA ESTA IMAGEN 🔽 -->
+				<img src="con3.jpeg"
+					 alt="Estudia para explicar, no para memorizar"
+					 style="width:100%;height:220px;object-fit:cover">
+
+				<div style="padding:24px">
+					<h3 style="color:var(--accent)">Estudia para explicar, no para memorizar</h3>
+					<p style="opacity:.9">
+						La mejor forma de saber si realmente dominas un tema escolar (ya sea una fórmula matemática o un ciclo biológico) es intentar explicárselo a alguien más con palabras extremadamente sencillas. Si te trabas en una parte, ahí es exactamente donde necesitas repasar. 
+					</p>
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+	<!-- Habitos -->
+	<section id="habitos">
+		<div class="section-grid reveal">
+			<!-- 🔽 CAMBIA ESTA IMAGEN 🔽 -->
+			<img src="habitos.jpeg" alt="Habitos">
+			<div>
+				<h2 class="section-title">Habitos</h2>
+				<p>
+					Los hábitos son pequeñas acciones que, repetidas todos los días, construyen grandes resultados a largo plazo.
+				</p>
+				<p><strong>Hábito de activación (mañana): </strong> Dedica los primeros 15 minutos del día a estirarte, tomar un vaso de agua y revisar tu agenda antes de conectarte a las redes sociales. Esto le da un tono proactivo a tu mente. </p>
+				<p> <strong>Hábito de enfoque (tarde): </strong> Implementa bloques de estudio con descansos programados. Trabaja de manera concentrada durante 30 o 45 minutos y descansa 5 o 10 minutos alejándote de tu silla para despejar la vista y la postura. </p>
+				<p> <strong>Hábito de cierre (noche): </strong> Dedica 10 minutos antes de dormir a ordenar tu espacio de trabajo y dejar lista tu mochila o los archivos digitales para el día siguiente. Reducir las decisiones de la mañana te permite iniciar el día con menos estrés. </p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Motivacion -->
+	<section id="motivacion">
+		<div class="section-grid reveal">
+			<div>
+				<h2 class="section-title">Motivacion</h2>
+					<p> <strong>El Progreso sobre la perfección: </strong>
+					Habrá días en los que no logres cumplir toda tu lista de tareas, y eso está bien. Lo importante es no abandonar el proceso. Avanzar un 1% hoy es mucho mejor que avanzar un 0%. Sé amable contigo mismo durante el camino.
+				</p>
+				<p>
+					<strong>Recuerda tu ¿por qué?: </strong>
+					Cuando sientas que una materia es demasiado difícil o que las entregas te abruman, detente un momento. Recuerda cuál es tu meta final, el valor del conocimiento que estás adquiriendo y la satisfacción que sentirás al superar este reto académico.
+				</p>
+				<p>
+					<strong>El error como herramienta de aprendizaje: </strong>
+					Equivocarse en un ejercicio de clase o en una tarea no es un fracaso; es una señal clara que te indica en qué área debes concentrar tu atención para mejorar. Los errores construyen la experiencia.
+				</p>
+			</div>
+			<!-- 🔽 CAMBIA ESTA IMAGEN 🔽 -->
+			<img src="motivacion.jpeg" alt="Biología">
+		</div>
+	</section>
+
+
+	<!-- Galeria -->
+	<section id="galeria">
+		<h2 class="section-title reveal">Galeria</h2>
+		Un pequeño segemento de imagenes sobre mi propia vida estudiantil:
+
+		<div class="gallery reveal">
+			<!-- 🔽 CAMBIA ESTA IMAGEN 🔽 -->
+			<img src="gal1.jpeg" onclick="openLightbox(this)">
+			<img src="gal2.jpeg" onclick="openLightbox(this)">
+			<img src="gal3.jpeg" onclick="openLightbox(this)">
+			<img src="gal5.jpeg" onclick="openLightbox(this)">
+		</div>
+     </section>
+
+	<footer>
+		© 2026 Mi vida como estudiante
+	</footer>
+
+	<!-- LIGHTBOX -->
+	<div id="lightbox" onclick="this.style.display='none'">
+		<img id="lightboxImg">
+	</div>
+
+	<script>
+		/* REVEAL */
+		const reveals = document.querySelectorAll('.reveal');
+		window.addEventListener('scroll', () => {
+			reveals.forEach(r => {
+				if (r.getBoundingClientRect().top < window.innerHeight - 80) {
+					r.classList.add('active');
+				}
+			});
+		});
+
+		/* LIGHTBOX */
+		function openLightbox(img) {
+			document.getElementById('lightbox').style.display = 'flex';
+			document.getElementById('lightboxImg').src = img.src;
+		}
+	</script>
+
+
+	<script>
+		let currentSlide = 0;
+
+		function updateCarousel() {
+			const track = document.getElementById("carouselTrack");
+			const slides = track.children.length;
+			currentSlide = (currentSlide + slides) % slides;
+			track.style.transform = "translateX(" + (-currentSlide * 100) + "%)";
+		}
+
+		function nextSlide() {
+			currentSlide++;
+			updateCarousel();
+		}
+
+		function prevSlide() {
+			currentSlide--;
+			updateCarousel();
+		}
+
+		/* AUTO-PLAY (puedes quitarlo si no lo quieres) */
+		setInterval(nextSlide, 4500);
+
+	</script>
+
+
+
+
+	<!-- ================= MODO DÍA / NOCHE ================= -->
+	<button id="themeToggle" onclick="toggleTheme()" style="
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  z-index:4000;
+  background:rgba(0,0,0,.6);
+  color:white;
+  border:none;
+  padding:14px 18px;
+  border-radius:50%;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+">
+		🌙
+	</button>
+
+
+	<script>
+		let isDark = localStorage.getItem("theme") !== "light";
+
+		function applyTheme() {
+			if (isDark) {
+				document.body.style.background =
+					"radial-gradient(circle at top,#134e4a,#020617)";
+				document.body.style.color = "#f9fafb";
+				document.getElementById("themeToggle").innerText = "🌙";
+			} else {
+				document.body.style.background =
+					"linear-gradient(120deg,#f9fafb,#e5e7eb)";
+				document.body.style.color = "#111827";
+				document.getElementById("themeToggle").innerText = "☀️";
+			}
+		}
+
+		function toggleTheme() {
+			isDark = !isDark;
+			localStorage.setItem("theme", isDark ? "dark" : "light");
+			applyTheme();
+		}
+
+		applyTheme();
+	</script>
+
+</body>
+</html>
